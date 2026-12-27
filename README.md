@@ -1,23 +1,35 @@
 # First to Find
 
-**A team treasure hunt on a college campus, in the browser.** Two teams. Different clues. One treasure.
+**A treasure hunt with friends, in the browser.** Three places to search. Three ways to play. One treasure.
 
 ### [Play it now](https://first-to-find.onrender.com)
 
-![The hunt](docs/hunt.jpg)
+![The mela at night](docs/mela.jpg)
 
-Both teams race to the same hidden treasure, but every checkpoint on the way is different, so nobody can follow the other team. Each clue is written fresh from what is really standing on the campus in that match.
+Clues are written fresh from what is really standing around you in that match, so no two hunts are the same.
 
-| Pick your rivals | Play with friends |
+## Three ways to play
+| | |
+|---|---|
+| ![Team Hunt](docs/hunt.jpg) | **Team Hunt.** Two teams race to the same hidden treasure. Every checkpoint on the way is different, so nobody can follow the other team. |
+| ![Trust Nobody](docs/trust.jpg) | **Trust Nobody.** Everyone is alone. Soak someone with a water balloon and you get to read their clue for a few seconds. Whoever is winning had better hide. |
+| ![Night Shift](docs/night.jpg) | **Night Shift.** All together, in the dark, with a torch and a clock. Watchmen patrol. If one catches you, you are thrown out at the gate and time is lost. |
+
+## Three places
+| College | Old Fort | Night Mela |
+|---|---|---|
+| ![College](public/assets/map_campus.jpg) | ![Old Fort](docs/fort.jpg) | ![Night Mela](docs/mela.jpg) |
+| Library, hostel, labs, pond, cricket ground, mango grove | Durbar hall, mirror palace, treasury, bazaar, stables, cannons | Giant wheel, carousel, circus, haunted house, arcade, beach |
+
+| Pick a game and a place | Play with friends |
 |---|---|
 | ![Menu](docs/menu.jpg) | ![Room](docs/room.jpg) |
 
 ## What makes it fun
 - **Eight kinds of clue:** photos taken inside the match, compass steps, counting, secret codes, riddles, distances, crossing things off, and clues torn in half that teammates must piece together.
-- **Never the same twice:** 1,500 generated hunts, 15,000 clues, no repeats.
-- **2 v 2 up to 4 v 4:** private rooms with a five-letter code, team chat, and bots in any empty place.
+- **Never the same twice:** 3,600 generated hunts, 57,600 clues, no repeats.
+- **Up to 8 friends:** private rooms with a five-letter code, chat, and bots in any empty place.
 - **Water balloons,** because the rivals deserve it.
-- **A big campus:** library, hostel, science block, pond, greenhouse, cricket ground, mango grove, fest stalls and more.
 
 ## How it works
 - One TypeScript rules engine runs both the solo game and the server.

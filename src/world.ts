@@ -1,4 +1,4 @@
-// The campus: walls, rooms, landmarks and everything you can search. Shuffled from a seed each match. No graphics in here.
+// The college campus: walls, rooms, landmarks and everything you can search. Shuffled from a seed each match. No graphics in here.
 export type Rnd = () => number;
 export const rng = (s: number): Rnd => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 export const pick = <X>(r: Rnd, a: readonly X[]) => a[Math.floor(r() * a.length)];
@@ -7,19 +7,25 @@ export const shuffle = <X>(r: Rnd, a: X[]) => { for (let i = a.length - 1; i > 0
 export interface Solid { x: number; y: number; z: number; w: number; h: number; d: number; mat: string; hit: boolean; inn?: boolean }
 export type Color = 'red' | 'blue' | 'green' | 'yellow' | 'white' | 'purple' | 'orange';
 export const COLORS: Color[] = ['red', 'blue', 'green', 'yellow', 'white', 'purple', 'orange'];
-export type Kind = 'bench' | 'bin' | 'pot' | 'board' | 'postbox' | 'shelf' | 'locker' | 'desk' | 'vending' | 'table' | 'speaker' | 'drums' | 'piano' | 'rack' | 'scoreboard' | 'globe' | 'cooler' | 'scooter' | 'bed' | 'crate' | 'telescope' | 'boat';
-export const NOUN: Record<Kind, string> = { bench: 'bench', bin: 'dustbin', pot: 'flower pot', board: 'notice board', postbox: 'post box', shelf: 'bookshelf', locker: 'locker', desk: "teacher's desk", vending: 'vending machine', table: 'canteen table', speaker: 'speaker', drums: 'drum kit', piano: 'piano', rack: 'ball rack', scoreboard: 'scoreboard', globe: 'globe', cooler: 'water cooler', scooter: 'scooter', bed: 'bed', crate: 'mango crate', telescope: 'telescope', boat: 'boat' };
+export type Kind = 'bench' | 'bin' | 'pot' | 'board' | 'postbox' | 'shelf' | 'locker' | 'desk' | 'vending' | 'table' | 'speaker' | 'drums' | 'piano' | 'rack' | 'scoreboard' | 'globe' | 'cooler' | 'scooter' | 'bed' | 'crate' | 'telescope' | 'boat' | 'trunk' | 'throne' | 'armour' | 'swing' | 'matka' | 'cannon' | 'cart' | 'nagara' | 'popcorn' | 'icecream' | 'arcade' | 'skeleton' | 'anchor' | 'booth' | 'mirror';
+export const NOUN: Record<Kind, string> = { bench: 'bench', bin: 'dustbin', pot: 'flower pot', board: 'notice board', postbox: 'post box', shelf: 'bookshelf', locker: 'locker', desk: "teacher's desk", vending: 'vending machine', table: 'canteen table', speaker: 'speaker', drums: 'drum kit', piano: 'piano', rack: 'ball rack', scoreboard: 'scoreboard', globe: 'globe', cooler: 'water cooler', scooter: 'scooter', bed: 'bed', crate: 'mango crate', telescope: 'telescope', boat: 'boat', trunk: 'royal trunk', throne: 'throne', armour: 'suit of armour', swing: 'swing', matka: 'clay pot', cannon: 'cannon', cart: 'bullock cart', nagara: 'war drum', popcorn: 'popcorn machine', icecream: 'ice cream cart', arcade: 'arcade machine', skeleton: 'skeleton', anchor: 'anchor', booth: 'ticket booth', mirror: 'funny mirror' };
 export interface Prop { id: number; kind: Kind; color: Color | null; zone: string; x: number; z: number; yaw: number; num?: number; r: number; out: boolean; y: number }
 export interface Mark { name: string; x: number; z: number }
 export interface Zone { name: string; x0: number; x1: number; z0: number; z1: number }
-export interface Lamp { x: number; y: number; z: number; warm: boolean }
+export interface Lamp { x: number; y: number; z: number; warm: boolean; hide?: boolean }
 export type TreeKind = 'oak' | 'ash' | 'aspen' | 'small';
 export interface Tree { x: number; z: number; s: number; k: TreeKind; yaw: number }
-export interface Campus { solids: Solid[]; props: Prop[]; marks: Mark[]; zones: Zone[]; lamps: Lamp[]; trees: Tree[]; bushes: { x: number; z: number; s: number }[]; rocks: { x: number; z: number; s: number }[]; people: { x: number; z: number; yaw: number }[]; pond: { x: number; z: number; rx: number; rz: number }; signs: { text: string; x: number; y: number; z: number; yaw: number; w: number }[]; counts: { bikes: number; trophies: number; flags: number }; bikes: [number, number, Color][]; trophies: [number, number, number]; flags: Color[]; rooms: string[]; seed: number }
+export type MapId = 'campus' | 'fort' | 'mela';
+export const MAPS: MapId[] = ['campus', 'fort', 'mela'];
+export interface Arch { x: number; z: number; ax: 'x' | 'z'; w: number; h: number; t: number; mat: string }
+/** What differs from place to place: names on the map, spots hints may start from, and where the winners dance. */
+export interface Place { map: MapId; where: string; labels: [string, number, number][]; spots: Mark[]; ask: [string, string, string]; short: string; show: { x: number; z: number; y: number }; arches: Arch[]; dry: number }
+export interface Campus extends Place { solids: Solid[]; props: Prop[]; marks: Mark[]; zones: Zone[]; lamps: Lamp[]; trees: Tree[]; bushes: { x: number; z: number; s: number }[]; rocks: { x: number; z: number; s: number }[]; people: { x: number; z: number; yaw: number }[]; pond: { x: number; z: number; rx: number; rz: number }; signs: { text: string; x: number; y: number; z: number; yaw: number; w: number }[]; counts: { bikes: number; trophies: number; flags: number }; bikes: [number, number, Color][]; trophies: [number, number, number]; flags: Color[]; rooms: string[]; seed: number }
 export const LIM = { x: 84, z: 62 };
 const INDOOR = ['main building', 'library', 'canteen', 'hostel', 'science block'];
 /** "in the library", "at the cricket ground" */
-export const inZone = (z: string) => z === 'lawn' || z === 'stage' ? `on the ${z}` : ['cricket ground', 'fest stalls', 'basketball court', 'amphitheatre', 'cycle stand'].includes(z) ? `at the ${z}` : `in the ${z}`;
+const ON = ['lawn', 'stage', 'beach', 'cannon terrace'], AT = ['cricket ground', 'fest stalls', 'basketball court', 'amphitheatre', 'cycle stand', 'bazaar', 'step tank', 'food court', 'game stalls', 'giant wheel', 'well of death', 'fairground', 'watch post'];
+export const inZone = (z: string) => `${ON.includes(z) ? 'on' : AT.includes(z) ? 'at' : 'in'} the ${z}`;
 
 type Open = [number, number, number, number, 'door' | 'win']; // from, to, bottom, top
 export function makeCampus(seed: number): Campus {
@@ -110,17 +116,19 @@ export function makeCampus(seed: number): Campus {
   for (const t of trees) box(t.x - 0.24, t.x + 0.24, 0, 3, t.z - 0.24, t.z + 0.24, 'none');
   const clear = (x: number, z: number, m: number) => !S.some(s => s.mat !== 'grass' && s.y - s.h / 2 < 0.4 && Math.abs(x - s.x) < s.w / 2 + m && Math.abs(z - s.z) < s.d / 2 + m), scatter = (n: number, m: number, a: number, b: number) => { const o: { x: number; z: number; s: number }[] = []; for (let i = 0; i < n * 6 && o.length < n; i++) { const x = (r() - 0.5) * 2 * (LIM.x - 1), z = (r() - 0.5) * 2 * (LIM.z - 1); if (Math.abs(x - 28) < 24 && z < -44 || !clear(x, z, m) || props.some(p => Math.hypot(p.x - x, p.z - z) < 2.6)) continue; o.push({ x, z, s: a + r() * (b - a) }); } return o; }; const bushes = scatter(105, 0.75, 0.5, 1.05), rocks = scatter(46, 0.7, 0.12, 0.42); for (let i = 0; i < 26; i++) { const a = r() * 6.28; rocks.push({ x: pond.x + Math.cos(a) * pond.rx * 1.03, z: pond.z + Math.sin(a) * pond.rz * 1.05, s: 0.22 + r() * 0.4 }); }
   for (const [a, b, c, d] of [[-8.3, 12, -7.2, 12.6], [-30.6, 51.6, -29.5, 52.3], [-58.1, 5, -57.2, 5.9]]) { const y = (x: number, z: number, u: number, v: number) => Math.atan2(-(u - x), -(v - z)); people.push({ x: a, z: b, yaw: y(a, b, c, d) }, { x: c, z: d, yaw: y(c, d, a, b) }); } for (const p of people) box(p.x - 0.25, p.x + 0.25, 0, 1.7, p.z - 0.25, p.z + 0.25, 'none');
-  return { solids: S, props, marks, zones, lamps, trees, bushes, rocks, people, pond, signs, counts: { bikes: bikeN, trophies: troN, flags: flags.length }, bikes, trophies: [-1.2, -24, troN], flags, rooms, seed };
+  return { solids: S, props, marks, zones, lamps, trees, bushes, rocks, people, pond, signs, counts: { bikes: bikeN, trophies: troN, flags: flags.length }, bikes, trophies: [-1.2, -24, troN], flags, rooms, seed, map: 'campus', where: 'on campus', arches: [], dry: 0, show: { x: -40, z: 29.4, y: 1 }, short: 'the flags above the stage', ask: ['the bicycles at the cycle stand', 'the trophies in the glass case', 'the flags above the stage'],
+    spots: [{ name: 'library door', x: -31, z: -2 }, { name: 'canteen', x: 32, z: -4 }, { name: 'stage steps', x: -40, z: 26 }, { name: 'hostel door', x: -59, z: -1 }, { name: 'science block door', x: 59, z: -1 }, { name: 'greenhouse', x: -64, z: -49.7 }],
+    labels: [['Main building', 0, -27], ['Library', -40, -1], ['Canteen', 40, -3], ['Stage', -40, 32], ['Court', 36, 26], ['Cycles', 13, 32], ['Clock', 0, 21], ['Gate', 0, 60], ['Hostel', -71, 0], ['Science', 71, 0], ['Pond', -34, -50], ['Cricket', 27, -51], ['Greenhouse', -71, -48], ['Woods', 70, -34], ['Fest stalls', -31, 53], ['Mango grove', 32, 47], ['Theatre', 71, 41], ['Kitchen garden', -71, 33]] };
 }
 /** Where to stand to search something. */
-export const front = (p: Prop, d = 1.15) => ({ x: p.x + Math.sin(p.yaw) * d, z: p.z + Math.cos(p.yaw) * d });
-export const nameOf = (p: Prop) => p.kind === 'locker' ? `locker ${p.num}` : `${p.color ? p.color + ' ' : ''}${NOUN[p.kind]}`;
+export const front = (p: Prop, d = 1.15) => { const k = Math.max(d, p.kind === 'cart' ? 2.1 : p.kind === 'cannon' ? 1.5 : 0); return { x: p.x + Math.sin(p.yaw) * k, z: p.z + Math.cos(p.yaw) * k }; };
+export const nameOf = (p: Prop) => p.num ? `${NOUN[p.kind]} ${p.num}` : `${p.color ? p.color + ' ' : ''}${NOUN[p.kind]}`;
 
 // ---- movement grid for bots
 export class Nav {
   w = LIM.x * 2; h = LIM.z * 2; free: Uint8Array;
-  constructor(c: Campus) { this.free = new Uint8Array(this.w * this.h).fill(1); for (const s of c.solids) { if (!s.hit || s.y + s.h / 2 < 0.5 || s.y - s.h / 2 > 1.5 || s.w > 300 || s.mat === 'wood' && s.y + s.h / 2 <= 1 && s.z > 25 && s.x < -30) continue; const m = 0.42; for (let i = Math.max(0, Math.floor(s.x - Math.max(s.w / 2, 0.1) - m + LIM.x - 0.5) + 1); i <= Math.min(this.w - 1, Math.ceil(s.x + Math.max(s.w / 2, 0.1) + m + LIM.x - 0.5) - 1); i++) for (let j = Math.max(0, Math.floor(s.z - Math.max(s.d / 2, 0.1) - m + LIM.z - 0.5) + 1); j <= Math.min(this.h - 1, Math.ceil(s.z + Math.max(s.d / 2, 0.1) + m + LIM.z - 0.5) - 1); j++) this.free[j * this.w + i] = 0; }
-    for (let i = -48; i < -32; i++) if (i < -41 || i > -40) for (const z of [26.5, 27.5]) this.free[this.cell(i + 0.5, z)] = 0; for (let z = 26; z < 37; z++) for (const x of [-47.5, -46.5, -33.5, -32.5]) this.free[this.cell(x, z + 0.5)] = 0; }
+  constructor(c: Campus) { this.free = new Uint8Array(this.w * this.h).fill(1); for (const s of c.solids) { if (!s.hit || s.y + s.h / 2 < 0.5 || s.y - s.h / 2 > 1.5 || s.w > 300 || c.map === 'campus' && s.mat === 'wood' && s.y + s.h / 2 <= 1 && s.z > 25 && s.x < -30) continue; const m = 0.42; for (let i = Math.max(0, Math.floor(s.x - Math.max(s.w / 2, 0.1) - m + LIM.x - 0.5) + 1); i <= Math.min(this.w - 1, Math.ceil(s.x + Math.max(s.w / 2, 0.1) + m + LIM.x - 0.5) - 1); i++) for (let j = Math.max(0, Math.floor(s.z - Math.max(s.d / 2, 0.1) - m + LIM.z - 0.5) + 1); j <= Math.min(this.h - 1, Math.ceil(s.z + Math.max(s.d / 2, 0.1) + m + LIM.z - 0.5) - 1); j++) this.free[j * this.w + i] = 0; }
+    if (c.map === 'campus') for (let i = -48; i < -32; i++) if (i < -41 || i > -40) for (const z of [26.5, 27.5]) this.free[this.cell(i + 0.5, z)] = 0; if (c.map === 'campus') for (let z = 26; z < 37; z++) for (const x of [-47.5, -46.5, -33.5, -32.5]) this.free[this.cell(x, z + 0.5)] = 0; }
   cell(x: number, z: number) { const i = Math.min(this.w - 1, Math.max(0, Math.floor(x + LIM.x))), j = Math.min(this.h - 1, Math.max(0, Math.floor(z + LIM.z))); return j * this.w + i; }
   near(x: number, z: number) { let best = -1, bd = 99; const c = this.cell(x, z), ci = c % this.w, cj = (c / this.w) | 0; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const i = ci + a, j = cj + b; if (i < 0 || j < 0 || i >= this.w || j >= this.h || !this.free[j * this.w + i]) continue; const d = Math.hypot(i + 0.5 - LIM.x - x, j + 0.5 - LIM.z - z); if (d < bd) { bd = d; best = j * this.w + i; } } return best; }
   path(x0: number, z0: number, x1: number, z1: number): [number, number][] | null {
