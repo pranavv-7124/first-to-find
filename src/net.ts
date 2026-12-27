@@ -2,7 +2,7 @@
 import { DT, Game, IDLE, type Ev, type In, type Level, type Mode, type Setup, type Slot } from './game';
 import type { MapId } from './world';
 import type { Hint } from './hints';
-export interface Info { code: string; state: string; host: number; level: Level; mode: Mode; map: MapId; size: number; members: { id: number; name: string; team: number; on: boolean }[] }
+export interface Info { code: string; state: string; host: number; level: Level; mode: Mode; map: MapId; size: number; members: { id: number; name: string; team: number; on: boolean; seat: boolean }[] }
 type Snap = { n: number; T: number; p: Game['phase']; c: number; m: number[][]; b: number[][]; l: number[]; w: number; left?: number; k: number; me: number[]; e?: Ev[] };
 export interface Hooks { room(i: Info): void; start(seed: number, level: Level, slots: Slot[], setup: Setup): void; peek(man: number, h: Hint, last: boolean): void; slots(s: Slot[]): void; hint(h: Hint, leg: number): void; chat(name: string, s: string, team: number, all: boolean): void; wait(who: string[]): void; error(why: string): void; lost(trying: boolean): void }
 export class Net {
