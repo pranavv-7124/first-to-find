@@ -2,6 +2,8 @@
 
 **A team treasure hunt on a college campus, in the browser.** Two teams. Different clues. One treasure.
 
+### [Play it now](https://first-to-find.onrender.com)
+
 ![The hunt](docs/hunt.jpg)
 
 Both teams race to the same hidden treasure, but every checkpoint on the way is different, so nobody can follow the other team. Each clue is written fresh from what is really standing on the campus in that match.
