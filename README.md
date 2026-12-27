@@ -14,7 +14,7 @@ Clues are written fresh from what is really standing around you in that match, s
 | ![Team Hunt](docs/hunt.jpg) | **Team Hunt.** Two teams race to the same hidden treasure. Every checkpoint on the way is different, so nobody can follow the other team. |
 | ![Trust Nobody](docs/trust.jpg) | **Trust Nobody.** Everyone is alone. Soak someone with a water balloon and you get to read their clue for a few seconds. Whoever is winning had better hide. |
 | ![Night Shift](docs/night.jpg) | **Night Shift.** All together, in the dark, with a torch and a clock. Watchmen patrol. If one catches you, you are thrown out at the gate and time is lost. |
-| ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you join the hunters. |
+| ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you are out: watch the rest, and boo as loudly as you like. |
 
 ## Three places
 | College | Old Fort | Night Mela |
