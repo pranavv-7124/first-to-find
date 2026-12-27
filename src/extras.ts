@@ -76,4 +76,4 @@ export function points(g: Game): number[] {
   return g.men.map(m => { const s = g.ph!.stats[m.id]; return m.hunter ? g.winner ? 10 : Math.min(8, s.got * 3) : m.out ? Math.min(5, Math.floor(s.out / 45)) : 10; });
 }
 /** Who has to spin the wheel: someone from the bottom of the round, a real person if there is one. */
-export function loser(g: Game, r: () => number): number { const p = points(g), l = g.men.filter(m => !m.guard), real = l.filter(m => !m.bot), from = real.length ? real : l, low = Math.min(...from.map(m => p[m.id])), all = from.filter(m => p[m.id] === low); if (real.length && low >= 10) return -1; return all[Math.floor(r() * all.length)].id; }
+export function loser(g: Game, r: () => number): number { if (g.mode === 'night' && !g.winner) return -1; const p = points(g), l = g.men.filter(m => !m.guard), real = l.filter(m => !m.bot), from = real.length ? real : l, low = Math.min(...from.map(m => p[m.id])), all = from.filter(m => p[m.id] === low); if (real.length && low >= 10) return -1; return all[Math.floor(r() * all.length)].id; }

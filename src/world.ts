@@ -15,8 +15,10 @@ export interface Zone { name: string; x0: number; x1: number; z0: number; z1: nu
 export interface Lamp { x: number; y: number; z: number; warm: boolean; hide?: boolean }
 export type TreeKind = 'oak' | 'ash' | 'aspen' | 'small';
 export interface Tree { x: number; z: number; s: number; k: TreeKind; yaw: number }
-export type MapId = 'campus' | 'fort' | 'mela';
-export const MAPS: MapId[] = ['campus', 'fort', 'mela'];
+export type MapId = 'campus' | 'fort' | 'mela' | 'hills' | 'mall';
+export const MAPS: MapId[] = ['campus', 'fort', 'mela', 'hills', 'mall'];
+/** Which way the winners face: towards the south, or towards the north. */
+export const facing = (m: MapId) => m === 'mela' || m === 'mall' || m === 'hills' ? -1 : 1;
 export interface Arch { x: number; z: number; ax: 'x' | 'z'; w: number; h: number; t: number; mat: string }
 /** What differs from place to place: names on the map, spots hints may start from, and where the winners dance. */
 export interface Place { map: MapId; where: string; labels: [string, number, number][]; spots: Mark[]; ask: [string, string, string]; short: string; show: { x: number; z: number; y: number }; arches: Arch[]; dry: number }
@@ -24,7 +26,7 @@ export interface Campus extends Place { solids: Solid[]; props: Prop[]; marks: M
 export const LIM = { x: 84, z: 62 };
 const INDOOR = ['main building', 'library', 'canteen', 'hostel', 'science block'];
 /** "in the library", "at the cricket ground" */
-const ON = ['lawn', 'stage', 'beach', 'cannon terrace'], AT = ['cricket ground', 'fest stalls', 'basketball court', 'amphitheatre', 'cycle stand', 'bazaar', 'step tank', 'food court', 'game stalls', 'giant wheel', 'well of death', 'fairground', 'watch post'];
+const ON = ['lawn', 'stage', 'beach', 'cannon terrace', 'main stage', 'railway platform', 'mall road', 'hillside'], AT = ['viewpoint', 'boat house', 'food court', 'loading bay', 'game zone', 'cricket ground', 'fest stalls', 'basketball court', 'amphitheatre', 'cycle stand', 'bazaar', 'step tank', 'food court', 'game stalls', 'giant wheel', 'well of death', 'fairground', 'watch post'];
 export const inZone = (z: string) => `${ON.includes(z) ? 'on' : AT.includes(z) ? 'at' : 'in'} the ${z}`;
 
 type Open = [number, number, number, number, 'door' | 'win']; // from, to, bottom, top
