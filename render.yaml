@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: first-to-find
+    name: lowkey-lost
     runtime: node
     plan: free
     region: singapore

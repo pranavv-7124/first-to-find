@@ -2,7 +2,7 @@
 
 **Five party games with friends, in the browser.** Read the clue, hide as a bench, haunt your friends. Somebody is always lost.
 
-### [Play it now](https://first-to-find.onrender.com)
+### [Play it now](https://lowkey-lost.onrender.com)
 
 ![The mela at night](docs/mela.jpg)
 
