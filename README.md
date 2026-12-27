@@ -1,6 +1,6 @@
 # First to Find
 
-**A treasure hunt with friends, in the browser.** Three places to search. Three ways to play. One treasure.
+**A treasure hunt with friends, in the browser.** Three places to search. Four ways to play. One treasure.
 
 ### [Play it now](https://first-to-find.onrender.com)
 
@@ -8,12 +8,13 @@
 
 Clues are written fresh from what is really standing around you in that match, so no two hunts are the same.
 
-## Three ways to play
+## Four ways to play
 | | |
 |---|---|
 | ![Team Hunt](docs/hunt.jpg) | **Team Hunt.** Two teams race to the same hidden treasure. Every checkpoint on the way is different, so nobody can follow the other team. |
 | ![Trust Nobody](docs/trust.jpg) | **Trust Nobody.** Everyone is alone. Soak someone with a water balloon and you get to read their clue for a few seconds. Whoever is winning had better hide. |
 | ![Night Shift](docs/night.jpg) | **Night Shift.** All together, in the dark, with a torch and a clock. Watchmen patrol. If one catches you, you are thrown out at the gate and time is lost. |
+| ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you join the hunters. |
 
 ## Three places
 | College | Old Fort | Night Mela |
@@ -28,7 +29,7 @@ Clues are written fresh from what is really standing around you in that match, s
 ## What makes it fun
 - **Eight kinds of clue:** photos taken inside the match, compass steps, counting, secret codes, riddles, distances, crossing things off, and clues torn in half that teammates must piece together.
 - **Never the same twice:** 3,600 generated hunts, 57,600 clues, no repeats.
-- **Up to 8 friends:** private rooms with a five-letter code, chat, and bots in any empty place.
+- **Up to 8 friends:** private rooms with a five-letter code, chat, and bots in any empty place, or no bots at all.
 - **Water balloons,** because the rivals deserve it.
 
 ## How it works

@@ -1,0 +1,7 @@
+// Whole Prop Hunt matches between bots on every map: somebody always wins, nobody leaves the world, and the silly things really happen.
+import { Game, type Level } from '../src/game'; import { MAPS } from '../src/world';
+const N = Number(process.env.N) || 12; let fail = 0;
+for (const map of MAPS) for (const lv of ['easy', 'normal', 'hard'] as Level[]) { const n: Record<string, number> = {}, T: number[] = []; let hide = 0, bad = 0, left = 0; const ex: string[] = [];
+  for (let s = 1; s <= N; s++) { const g = new Game(s * 4099, lv, new Set(), 'You', false, { mode: 'prop', map }); g.men[0].bot = true; if (g.men.filter(m => m.hunter).length !== 2) bad++; let k = 0; while ((g.phase as string) !== 'over' && k++ < 60 * 300) { g.step([]); for (const e of g.ev) { n[e[0]] = (n[e[0]] ?? 0) + 1; if (e[0] === 'awards' && s < 3) ex.push(e[1] as string); } g.ev.length = 0; if (k % 60 === 0) for (const m of g.men) if (!Number.isFinite(m.x + m.z + m.y) || Math.abs(m.x) > 84 || m.y < -1) bad++; } if ((g.phase as string) !== 'over') bad++; if (g.winner === 0) { hide++; left += g.ph!.hiding.length; } T.push(g.t); }
+  if (bad) fail++; console.log(map, lv, `average ${(T.reduce((a, b) => a + b) / N / 60).toFixed(1)} min, hiders win ${hide}/${N} (${(left / Math.max(1, hide)).toFixed(1)} left), bad ${bad} |`, ['taunt', 'hurt', 'busted', 'innocent', 'slip', 'fooled', 'drop', 'fever', 'loud', 'hic'].map(k => `${k} ${((n[k] ?? 0) / N).toFixed(1)}`).join(', ')); if (lv === 'normal') console.log('   ', ex[0]); }
+process.exit(fail ? 1 : 0);
