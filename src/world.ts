@@ -11,7 +11,7 @@ export type Kind = 'bench' | 'bin' | 'pot' | 'board' | 'postbox' | 'shelf' | 'lo
 export const NOUN: Record<Kind, string> = { bench: 'bench', bin: 'dustbin', pot: 'flower pot', board: 'notice board', postbox: 'post box', shelf: 'bookshelf', locker: 'locker', desk: "teacher's desk", vending: 'vending machine', table: 'canteen table', speaker: 'speaker', drums: 'drum kit', piano: 'piano', rack: 'ball rack', scoreboard: 'scoreboard', globe: 'globe', cooler: 'water cooler', scooter: 'scooter', bed: 'bed', crate: 'mango crate', telescope: 'telescope', boat: 'boat', trunk: 'royal trunk', throne: 'throne', armour: 'suit of armour', swing: 'swing', matka: 'clay pot', cannon: 'cannon', cart: 'bullock cart', nagara: 'war drum', popcorn: 'popcorn machine', icecream: 'ice cream cart', arcade: 'arcade machine', skeleton: 'skeleton', anchor: 'anchor', booth: 'ticket booth', mirror: 'funny mirror' };
 /** "an anchor", "a bench" */
 export const an = (s: string) => (/^[aeiou]/i.test(s) ? 'an ' : 'a ') + s;
-export interface Prop { id: number; kind: Kind; color: Color | null; zone: string; x: number; z: number; yaw: number; num?: number; r: number; out: boolean; y: number }
+export interface Prop { id: number; kind: Kind; color: Color | null; zone: string; x: number; z: number; yaw: number; num?: number; r: number; out: boolean; y: number; more?: boolean }
 export interface Mark { name: string; x: number; z: number }
 export interface Zone { name: string; x0: number; x1: number; z0: number; z1: number }
 export interface Lamp { x: number; y: number; z: number; warm: boolean; hide?: boolean }

@@ -1,7 +1,7 @@
 // Rules of the race. Same idea as before: no graphics here, so it can move to a server later.
 import { inZone, front, LIM, Nav, nameOf, NOUN, pick, rng, sees, type Campus, type Color, type Kind, type MapId, type Prop, type Rnd } from './world';
 import { makeWorld } from './maps';
-import { crew, HIDE, PropHunt } from './prophunt';
+import { crew, HIDE, furnish, PropHunt } from './prophunt';
 import { BACK, DANCE, Haunt, ICE, Loot, SHOUTS, type Curse, type Item } from './extras';
 import { makeHunt, type Hint, type Hunt } from './hints';
 export const DT = 1 / 60;
@@ -36,7 +36,7 @@ export class Game {
   ph: PropHunt | null = null; loot: Loot | null = null; hz: Haunt | null = null; mode: Mode; legs: number; left = 0; private r2 = 0;
   constructor(public seed: number, public level: Level, seen: Set<string>, you: string | Slot[], public remote = false, public setup: Setup = { mode: 'hunt', map: 'campus' }) {
     const mode = this.mode = setup.mode, slots = typeof you === 'string' ? ALONE(you, mode, level, rng(seed ^ 77)) : you, n = mode === 'trust' ? slots.length : 2, legs = this.legs = LEGS[mode]; this.left = (mode === 'haunt' ? HAUNT : CLOCK)[level][0];
-    this.c = makeWorld(seed, setup.map); this.r = rng(seed ^ 0x5bd1e995); this.nav = new Nav(this.c); this.hunt = remote || mode === 'prop' ? { routes: Array.from({ length: mode === 'prop' ? 0 : n }, () => []), treasure: -1 } : makeHunt(this.c, this.r, legs, dark(mode) ? 1 : n, seen, level === 'easy' ? 0 : level === 'normal' ? 1 : 2, mode === 'trust' || mode === 'haunt' || slots.some(s => !s.guard && slots.filter(q => q.team === s.team).length < 2));
+    this.c = makeWorld(seed, setup.map); if (mode === 'prop') furnish(this.c); this.r = rng(seed ^ 0x5bd1e995); this.nav = new Nav(this.c); this.hunt = remote || mode === 'prop' ? { routes: Array.from({ length: mode === 'prop' ? 0 : n }, () => []), treasure: -1 } : makeHunt(this.c, this.r, legs, dark(mode) ? 1 : n, seen, level === 'easy' ? 0 : level === 'normal' ? 1 : 2, mode === 'trust' || mode === 'haunt' || slots.some(s => !s.guard && slots.filter(q => q.team === s.team).length < 2));
     this.teams = Array.from({ length: n }, () => ({ leg: 0, since: 0, think: 0, decoy: -1, found: [], helped: 0, knows: false })); if (!remote) this.teams.forEach((_, i) => { if (this.hunt.routes[i]) this.newLeg(i); }); const nth: number[] = []; let w = 0;
     slots.forEach((s, id) => { const k = nth[s.team] ??= 0; nth[s.team]++; const row = mode === 'hunt' ? { x: (s.team ? 1.4 : -1.2) + (s.team ? 1 : -1) * 1.4 * (k % 2), z: 58 + (k % 2) * 0.6 - Math.floor(k / 2) * 1.8 } : { x: ((id % 4) - 1.5) * 1.35, z: 58.2 - Math.floor(id / 4) * 1.8 }; if (s.guard) { const p = this.post(w++); row.x = p[0]; row.z = p[1]; }
       this.men.push({ id, team: s.team, name: s.name, bot: s.bot, x: row.x, y: 0, z: row.z, vx: 0, vy: 0, vz: 0, yaw: 0, ground: true, soak: 0, balloons: 3, refill: 0, hold: 0, lock: 0, path: [], goal: '', wait: 0, tossCd: 6 + id * 0.7, stuck: 0, near: -1, wind: 1, sprint: false, look: s.guard ? 7 - (w - 1) % 2 : id, guard: s.guard, alert: 0, seenX: 0, seenZ: 0, safe: 0, peek: 0, curse: s.curse }); }); if (mode === 'prop') this.ph = new PropHunt(this); else this.loot = new Loot(this);

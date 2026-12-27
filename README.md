@@ -15,7 +15,7 @@ Clues are written fresh from what is really standing around you in that match, s
 | ![Trust Nobody](docs/trust.jpg) | **Trust Nobody.** Everyone is alone. Soak someone with a water balloon and you get to read their clue for a few seconds. Whoever is winning had better hide. |
 | ![Night Shift](docs/night.jpg) | **Night Shift.** All together, in the dark, with a torch and a clock. Watchmen patrol. If one catches you, you are thrown out at the gate and time is lost. |
 | ![Haunted](docs/haunted.jpg) | **Haunted.** Everyone looks for the treasure together, and one of you is secretly the ghost. Get touched and you run screaming to the gate. Soak the ghost to turn it back, then point a finger. You only get one try. |
-| ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you are out: watch the rest, and boo as loudly as you like. |
+| ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. The whole map is open, with about a hundred extra objects to hide among. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you are out: watch the rest, and boo as loudly as you like. |
 
 ### Game Night
 All five games in one evening, places drawn at random, one scoreboard, and a gold crown for the champion. Whoever comes last in a round spins the wheel and plays the next one with a giant head, squeaky shoes or backwards legs.
