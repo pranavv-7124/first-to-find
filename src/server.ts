@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { Room, type Member } from './room';
-const PORT = Number(process.env.PORT) || 3000, MAX = Number(process.env.MAX_ROOMS) || 25, root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
+const PORT = Number(process.env.PORT) || 3000, MAX = Number(process.env.MAX_ROOMS) || 25, SPEED = Number(process.env.SPEED) || 1 /* only for tests */, root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'public');
 const TYPE: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 interface File { type: string; body: Buffer; gz?: Buffer; tag: string } const files = new Map<string, File>();
 const read = (dir: string) => { for (const f of readdirSync(dir)) { const p = path.join(dir, f); if (statSync(p).isDirectory()) { read(p); continue; } const ext = path.extname(f), body = readFileSync(p), gz = /js|css|html/.test(ext) ? existsSync(p + '.gz') ? readFileSync(p + '.gz') : gzipSync(body) : undefined; files.set('/' + path.relative(root, p).split(path.sep).join('/'), { type: TYPE[ext] ?? 'application/octet-stream', body, gz, tag: '"' + createHash('sha1').update(body).digest('base64url').slice(0, 16) + '"' }); } };
@@ -29,5 +29,5 @@ wss.on('connection', (ws: WebSocket) => {
     const got = r.join(m, randomBytes(18).toString('base64url'), send); if (typeof got === 'string') { send({ t: 'err', why: got }); return; } room = r; me = got;
   });
 });
-let last = performance.now(), acc = 0; setInterval(() => { const now = performance.now(); acc = Math.min(acc + now - last, 250); last = now; while (acc >= 1000 / 60) { acc -= 1000 / 60; for (const [c, r] of rooms) { if (r.humans) { r.emptySince = 0; try { r.tick(); } catch (e) { console.error('room', c, e); rooms.delete(c); } } else { r.emptySince ||= Date.now(); if (Date.now() - r.emptySince > 90_000) rooms.delete(c); } } } }, 4);
+let last = performance.now(), acc = 0; setInterval(() => { const now = performance.now(); acc = Math.min(acc + (now - last) * SPEED, 250 * SPEED); last = now; while (acc >= 1000 / 60) { acc -= 1000 / 60; for (const [c, r] of rooms) { if (r.humans) { r.emptySince = 0; try { r.tick(); } catch (e) { console.error('room', c, e); rooms.delete(c); } } else { r.emptySince ||= Date.now(); if (Date.now() - r.emptySince > 90_000) rooms.delete(c); } } } }, 4);
 http.listen(PORT, () => console.log(`First to Find is running: http://localhost:${PORT}`));
