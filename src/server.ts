@@ -30,4 +30,4 @@ wss.on('connection', (ws: WebSocket) => {
   });
 });
 let last = performance.now(), acc = 0; setInterval(() => { const now = performance.now(); acc = Math.min(acc + (now - last) * SPEED, 250 * SPEED); last = now; while (acc >= 1000 / 60) { acc -= 1000 / 60; for (const [c, r] of rooms) { if (r.humans) { r.emptySince = 0; try { r.tick(); } catch (e) { console.error('room', c, e); rooms.delete(c); } } else { r.emptySince ||= Date.now(); if (Date.now() - r.emptySince > 90_000) rooms.delete(c); } } } }, 4);
-http.listen(PORT, () => console.log(`First to Find is running: http://localhost:${PORT}`));
+http.listen(PORT, () => console.log(`Lowkey Lost is running: http://localhost:${PORT}`));

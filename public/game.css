@@ -44,3 +44,5 @@ button:disabled{opacity:.55;cursor:default}#friends{display:grid;gap:10px;paddin
 @media(max-height:680px){#room .modes button{min-height:31px;padding:3px 12px}#room .cards{gap:6px}}
 
 #menu .maps,#room .maps{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}#menu .maps b,#room .maps b{font-size:17px;padding:3px 8px 0;white-space:nowrap}#menu .maps img{aspect-ratio:16/10}#room .maps img{aspect-ratio:16/10}@media(max-width:620px){#menu .maps,#room .maps{grid-template-columns:repeat(3,1fr)}}
+
+#end .row{position:sticky;bottom:-22px;background:var(--maroon);padding:10px 0 22px;margin:4px 0 -22px}@media(max-width:1000px){#end{padding:2vh 2vw}#end .sheet{width:49vw;padding:14px 18px}#end h2{font-size:28px}#ewhere{font-size:17px}#elist{font-size:15px}#end .row{bottom:-14px;padding-bottom:14px;margin-bottom:-14px}#end .row .big{font-size:19px;min-height:44px}#after{left:2vw;width:45vw;padding:10px 14px;max-height:96vh}#after h2{font-size:23px}#alist li{font-size:16px;grid-template-columns:18px 1fr auto 34px}#wheel{width:min(150px,30vh)}#awho{font-size:16px;min-height:40px}#anext{font-size:15px}}

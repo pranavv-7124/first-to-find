@@ -29,7 +29,7 @@ export class Loot {
   }
   use(m: Man) {
     const g = this.g, k = m.item; if (!k || m.soak > 0 || m.spook! > 0) return; m.item = null; g.ev.push(['used', m.id, ITEMS.indexOf(k)]);
-    if (k === 'samosa') m.fast = 8; else if (k === 'smoke') this.smokes.push({ x: m.x, z: m.z, t: 9 }); else if (k === 'bucket') m.big = true; else if (k === 'clock') g.left += 25;
+    if (k === 'samosa') m.fast = 8; else if (k === 'smoke') this.smokes.push({ x: m.x, z: m.z, t: 9 }); else if (k === 'bucket') m.big = true; else if (k === 'clock') g.more(25);
     else { const teams = g.teams.map((_, i) => i).filter(i => i !== m.team).sort((a, b) => g.teams[b].leg - g.teams[a].leg || +g.men.some(q => q.team === b && !q.bot) - +g.men.some(q => q.team === a && !q.bot)), t = teams[0], people = g.men.some(q => q.team === t && !q.bot); if (people) { const h = this.lie(t); if (h) g.ev.push(['fake', t, m.id, JSON.stringify(h)]); } else g.teams[t].since -= 16; }
   }
   /** A clue that looks right and points at something silly. */
@@ -69,11 +69,12 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Points for each person after a round of Game Night. */
 export function points(g: Game): number[] {
+  if (g.winner < 0) return g.men.map(() => 0);
   if (g.mode === 'hunt') return g.men.map(m => m.team === g.winner ? 10 : Math.min(6, g.teams[m.team].leg * 2));
   if (g.mode === 'trust') { const order = g.teams.map((_, i) => i).filter(i => i !== g.winner).sort((a, b) => g.teams[b].leg - g.teams[a].leg); return g.men.map(m => m.team === g.winner ? 10 : [6, 4, 3, 2][order.indexOf(m.team)] ?? 1); }
   if (g.mode === 'night') return g.men.map(m => m.guard ? 0 : g.winner === 0 ? 8 : g.teams[0].leg);
   if (g.mode === 'haunt') return g.men.map(m => m.ghost ? g.winner ? 10 : 2 : g.winner ? 2 : 7);
   return g.men.map(m => { const s = g.ph!.stats[m.id]; return m.hunter ? g.winner ? 10 : Math.min(8, s.got * 3) : m.out ? Math.min(5, Math.floor(s.out / 45)) : 10; });
 }
-/** Who has to spin the wheel: someone from the bottom of the round, a real person if there is one. */
-export function loser(g: Game, r: () => number): number { if (g.mode === 'night' && !g.winner) return -1; const p = points(g), l = g.men.filter(m => !m.guard), real = l.filter(m => !m.bot), from = real.length ? real : l, low = Math.min(...from.map(m => p[m.id])), all = from.filter(m => p[m.id] === low); if (real.length && low >= 10) return -1; return all[Math.floor(r() * all.length)].id; }
+/** Who has to spin the wheel: whoever did worst in the round. If real people and bots share last place, a real person spins. */
+export function loser(g: Game, r: () => number): number { if (g.winner < 0 || g.mode === 'night' && !g.winner) return -1; const p = points(g), l = g.men.filter(m => !m.guard), low = Math.min(...l.map(m => p[m.id])), last = l.filter(m => p[m.id] === low), real = last.filter(m => !m.bot), all = real.length ? real : last; if (low >= 10) return -1; return all[Math.floor(r() * all.length)].id; }

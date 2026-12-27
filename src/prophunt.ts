@@ -1,5 +1,5 @@
 // Prop Hunt: hiders turn into objects, hunters throw water balloons, and everybody makes rude noises. No graphics in here.
-import { front, inZone, NOUN, nameOf, pick, sees, shuffle, COLORS, type Color, type Kind, type Prop } from './world';
+import { an, front, inZone, NOUN, nameOf, pick, sees, shuffle, COLORS, type Color, type Kind, type Prop } from './world';
 import { DT, IDLE, type Balloon, type Game, type In, type Man, type Slot } from './game';
 export const HIDE = 25, HUNT = 210, TAUNTS = 10;
 export const FEVERS = ['dj', 'swap', 'giant', 'hiccup'] as const; export type Fever = (typeof FEVERS)[number];
@@ -8,7 +8,7 @@ const LASTS: Record<Fever, number> = { dj: 7, swap: 1, giant: 11, hiccup: 9 };
 export const BODIES: Kind[] = ['bench', 'bin', 'pot', 'board', 'postbox', 'scooter', 'table', 'matka', 'cannon', 'speaker', 'crate', 'vending', 'arcade', 'popcorn', 'icecream', 'anchor', 'booth', 'skeleton', 'mirror', 'armour', 'trunk', 'nagara', 'cooler', 'globe', 'desk', 'swing', 'drums', 'rack', 'throne', 'telescope', 'bed'];
 export interface Thing { n: number; what: 'decoy' | 'peel'; x: number; y: number; z: number; face: number; kind: Kind; color: Color | null; by: number; t: number }
 export interface Stat { taunts: number; wrong: number; got: number; slips: number; fooled: number; out: number; swaps: number; heckled?: number }
-const OUCH = ['Ow! I am a real {}.', 'Excuse me, I am just a {}.', 'I have a family of {}s at home!', 'My lawyer will hear about this.', 'I was sleeping!', 'Do I look like a person to you?', 'Hit me again and I will scream.', 'Sir, this is a {}.', 'I pay taxes!', 'Water? On a {}? In this economy?'];
+const OUCH = ['Ow! I am a real {}.', 'Excuse me, I am just @.', 'I have a family of {}s at home!', 'My lawyer will hear about this.', 'I was sleeping!', 'Do I look like a person to you?', 'Hit me again and I will scream.', 'Sir, this is @.', 'I pay taxes!', 'Water? On @? In this economy?'];
 export const crew = (r: () => number, names: { name: string; bot: boolean }[], last: string[] = []): Slot[] => { const n = names.length >= 6 ? 2 : 1, order = shuffle(r, names.map((_, i) => i)).sort((a, b) => +last.includes(names[a].name) - +last.includes(names[b].name)), h = order.slice(0, n); return names.map((s, i) => ({ ...s, team: h.includes(i) ? 1 : 0 })); };
 
 export class PropHunt {
@@ -39,7 +39,7 @@ export class PropHunt {
   land(b: Balloon) {
     const g = this.g, by = g.men[b.by]; if (!by.hunter) return; let got = false; for (const m of this.hiding) { if (Math.hypot(m.x - b.x, m.y + 0.7 - b.y, m.z - b.z) > (this.fever === 'giant' ? 2.3 : 1.75) || m.boost! > 1.2) continue; got = true; if (--m.lives! > 0) { m.boost = 4; this.become(m, this.any(), true); g.ev.push(['hurt', m.id, by.id]); } else this.catch(m, by); }
     if (got) return; const d = this.things.findIndex(t => t.what === 'decoy' && Math.hypot(t.x - b.x, t.z - b.z) < 1.6); if (d >= 0) { const t = this.things.splice(d, 1)[0]; this.stats[t.by].fooled++; by.slip = 1.1; g.ev.push(['fooled', by.id, t.by, r1(t.x), r1(t.y), r1(t.z)]); return; }
-    let near: Prop | null = null, nd = 1.5; for (const p of g.c.props) { const q = Math.hypot(p.x - b.x, p.z - b.z); if (q < nd && Math.abs(p.y + 0.7 - b.y) < 1.8) { nd = q; near = p; } } if (near) { this.stats[by.id].wrong++; by.soak = 1.3; g.ev.push(['innocent', near.id, by.id, pick(g.r, OUCH).split('{}').join(NOUN[near.kind])]); }
+    let near: Prop | null = null, nd = 1.5; for (const p of g.c.props) { const q = Math.hypot(p.x - b.x, p.z - b.z); if (q < nd && Math.abs(p.y + 0.7 - b.y) < 1.8) { nd = q; near = p; } } if (near) { this.stats[by.id].wrong++; by.soak = 1.3; g.ev.push(['innocent', near.id, by.id, pick(g.r, OUCH).split('{}').join(NOUN[near.kind]).split('@').join(an(NOUN[near.kind]))]); }
   }
   private catch(m: Man, by: Man) { const g = this.g; this.stats[m.id].out = g.t; this.stats[by.id].got++; m.out = true; m.dis = null; m.near = -1; m.vx = m.vz = m.boost = 0; g.ev.push(['busted', m.id, by.id]); const l = this.hiding; if (!l.length) this.end(1); else if (l.length === 1) g.ev.push(['lastone', l[0].id]); }
   private end(w: number) { const g = this.g; g.phase = 'over'; g.winner = w; g.left = Math.max(0, g.left); for (const m of this.hiding) this.stats[m.id].out = g.t; g.ev.push(['awards', JSON.stringify(this.awards())]); g.ev.push(['win', w, w ? g.men.find(m => m.hunter)!.id : this.hiding[0].id, 0]); }

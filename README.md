@@ -1,6 +1,6 @@
-# First to Find
+# Lowkey Lost
 
-**A treasure hunt with friends, in the browser.** Five places to search. Five ways to play. One treasure.
+**Five party games with friends, in the browser.** Read the clue, hide as a bench, haunt your friends. Somebody is always lost.
 
 ### [Play it now](https://first-to-find.onrender.com)
 
@@ -18,9 +18,11 @@ Clues are written fresh from what is really standing around you in that match, s
 | ![Prop Hunt](docs/prop.jpg) | **Prop Hunt.** Random hunters count to 25 while everyone else turns into benches, scooters and kulfi carts. Rude noises, banana peels, farting decoys and sudden dance parties give people away. Get caught and you are out: watch the rest, and boo as loudly as you like. |
 
 ### Game Night
-All five games in one evening, places drawn at random, one scoreboard and one champion. Whoever comes last in a round spins the wheel and plays the next one with a giant head, squeaky shoes or backwards legs.
+All five games in one evening, places drawn at random, one scoreboard, and a gold crown for the champion. Whoever comes last in a round spins the wheel and plays the next one with a giant head, squeaky shoes or backwards legs.
 
-![Game Night](docs/gamenight.jpg)
+| After every round | At the end of the night |
+|---|---|
+| ![Scoreboard and wheel](docs/gamenight.jpg) | ![Two champions sharing the crown](docs/champion.jpg) |
 
 ## Five places
 | College | Old Fort | Night Mela |
