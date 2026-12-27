@@ -1,0 +1,3 @@
+{ "name": "first-to-find", "version": "1.0.0", "description": "A first-person team treasure hunt on a college campus. Two teams, different clues, one treasure.", "type": "module", "private": true, "engines": { "node": ">=20" },
+  "scripts": { "build": "node build.mjs", "start": "node dist/server.mjs", "dev": "npm run build && npm start", "test": "tsc && esbuild test/hints.test.ts --bundle --platform=node --outfile=dist/h.cjs --log-level=error && node dist/h.cjs && node test/online.test.mjs" },
+  "dependencies": { "esbuild": "^0.28.2", "three": "0.170.0", "ws": "^8.23.4" }, "devDependencies": { "@types/node": "^26.6.12", "@types/three": "0.170.0", "@types/ws": "^8.18.2", "typescript": "^7.1.2" } }
